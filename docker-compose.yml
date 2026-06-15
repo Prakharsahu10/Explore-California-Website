@@ -15,8 +15,8 @@ services:
   website:
     image: nginx:1.25.4-alpine
     volumes:
-      - ${ACTUAL_PWD:-$PWD}/explore-california-website:/website
-      - ${ACTUAL_PWD:-$PWD}/explore-california-website.conf:/etc/nginx/conf.d/explore-california-website.conf:ro
+      - C:/Users/Prakhar/Downloads/explore-california-website:/website
+      - C:/Users/Prakhar/Downloads/explore-california-website/explore-california-website.conf:/etc/nginx/conf.d/default.conf:ro
     ports:
       - 8080:80
     networks:
@@ -51,6 +51,7 @@ services:
         condition: service_healthy
     build:
       context: .
+    entrypoint: ["/usr/local/bundle/bin/rspec"]
     command:
       - --pattern
       - /tests/unit/*_spec.rb
@@ -62,6 +63,7 @@ services:
         condition: service_started
     build:
       context: .
+    entrypoint: ["/usr/local/bundle/bin/rspec"]
     environment:
       - WEBSITE_URL
     command:
