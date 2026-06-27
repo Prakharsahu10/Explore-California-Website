@@ -1,0 +1,9 @@
+explore-california-infra/terraform.tfstate
+explore-california-infra/.terraform/
+explore-california-infra/*.tfstate
+explore-california-infra/*.tfstate.*
+explore-california-infra/.terraform/
+explore-california-infra/*.tfstate
+explore-california-infra/*.tfstate.*
+policy.json 
+website/ 

@@ -1,0 +1,30 @@
+stages:
+- test
+- deploy
+- teardown
+variables:
+  DOCKER_HOST: unix:///var/run/docker.sock
+unit-test:
+  stage: test
+  script: docker compose run --rm unit-tests
+  after_script: docker compose stop selenium website
+deploy:
+  stage: deploy
+  script: docker compose run --rm opentofu apply -auto-approve
+  after_script: docker compose stop selenium website
+  before_script: docker compose run --rm opentofu init
+destroy:
+  stage: teardown
+  script: docker compose run --rm opentofu destroy -auto-approve
+  after_script: docker compose stop selenium website
+  before_script: docker compose run --rm opentofu init
+integration-tests:
+  dependencies:
+    - deploy
+  stage: test
+  script: |
+    export WEBSITE_URL="http://$(docker compose run --rm opentofu output -raw website_url)"
+    docker compose run --rm integration-tests
+  after_script: docker compose stop selenium website
+  before_script: docker compose up -d selenium website
+  
