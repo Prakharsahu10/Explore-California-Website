@@ -1,6 +1,7 @@
 stages:
 - test
 - deploy
+- integration
 - teardown
 variables:
   DOCKER_HOST: unix:///var/run/docker.sock
@@ -21,7 +22,7 @@ destroy:
 integration-tests:
   dependencies:
     - deploy
-  stage: test
+  stage: integration
   script: |
     export WEBSITE_URL="http://$(docker compose run --rm opentofu output -raw website_url)"
     docker compose run --rm integration-tests
