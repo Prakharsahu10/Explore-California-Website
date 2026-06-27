@@ -11,7 +11,7 @@ unit-test:
   before_script:
     - docker compose up -d selenium website
   script:
-    - docker compose run --rm unit-tests
+    - docker compose run --rm --use-aliases unit-tests
   after_script:
     - docker compose stop selenium website
 deploy:
