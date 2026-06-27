@@ -17,9 +17,13 @@ deploy:
   before_script: docker compose run --rm opentofu init
 destroy:
   stage: teardown
-  script: docker compose run --rm opentofu destroy -auto-approve
-  after_script: docker compose stop selenium website
-  before_script: docker compose run --rm opentofu init
+  when: manual
+  before_script:
+    - docker compose run --rm opentofu init
+  script:
+    - docker compose run --rm opentofu destroy -auto-approve
+  after_script:
+    - docker compose stop selenium website
 integration-tests:
   dependencies:
     - deploy
