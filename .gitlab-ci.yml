@@ -8,8 +8,12 @@ variables:
   WEBSITE_PORT: 8081
 unit-test:
   stage: test
-  script: docker compose run --rm unit-tests
-  after_script: docker compose stop selenium website
+  before_script:
+    - docker compose up -d selenium website
+  script:
+    - docker compose run --rm unit-tests
+  after_script:
+    - docker compose stop selenium website
 deploy:
   stage: deploy
   script: docker compose run --rm opentofu apply -auto-approve
