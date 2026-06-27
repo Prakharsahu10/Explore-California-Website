@@ -5,6 +5,7 @@ stages:
 - teardown
 variables:
   DOCKER_HOST: unix:///var/run/docker.sock
+  WEBSITE_PORT: 8081
 unit-test:
   stage: test
   script: docker compose run --rm unit-tests

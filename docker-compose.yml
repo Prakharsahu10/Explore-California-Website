@@ -18,7 +18,7 @@ services:
       - C:/Users/Prakhar/Downloads/explore-california-website:/website
       - C:/Users/Prakhar/Downloads/explore-california-website/explore-california-website.conf:/etc/nginx/conf.d/default.conf:ro
     ports:
-      - 8080:80
+        - ${WEBSITE_PORT:-8080}:80
     networks:
       - gitlab-internal
     healthcheck:
